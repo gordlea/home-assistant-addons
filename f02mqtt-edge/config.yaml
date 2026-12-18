@@ -1,5 +1,5 @@
 name: Flipper Zero 2 MQTT (edge)
-version: 1.0.0-edge.20261218124342
+version: 1.0.0-edge.20261218125442
 stage: experimental
 slug: f02mqtt_edge
 url: https://github.com/gordlea/f02mqtt
