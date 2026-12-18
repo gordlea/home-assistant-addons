@@ -1,0 +1,69 @@
+configuration:
+  serial_port:
+    name: Serial port
+    description: >-
+      The Flipper's USB serial device. Leave empty to find a plugged-in Flipper automatically.
+  subghz_path:
+    name: Sub-GHz folder
+    description: Folder on the Flipper's SD card scanned for .sub files (default /ext/subghz).
+  include:
+    name: Include
+    description: >-
+      Only expose files matching these globs, relative to the Sub-GHz folder (e.g. "Fan_*",
+      "fireplace/**"). Empty exposes every .sub file.
+  exclude:
+    name: Exclude
+    description: Never expose files matching these globs (e.g. "assets/**", "*bruteforce*").
+  tap_duration_ms:
+    name: Tap duration (ms)
+    description: >-
+      How long a single press transmits a protocol file such as Princeton (default 500). RAW
+      recordings always play through once.
+  max_hold_seconds:
+    name: Maximum hold (s)
+    description: Safety limit; any transmission stops after this long (default 30).
+  retrigger_ms:
+    name: Restart interval (ms)
+    description: >-
+      While held, protocol files are restarted this often to keep them on air (default 2000).
+      RAW recordings restart when their playback ends.
+  app_idle_close_seconds:
+    name: Close Sub-GHz app after (s)
+    description: >-
+      Close the Sub-GHz app on the Flipper after this long without transmitting, freeing the
+      Flipper for other use (default 60, 0 keeps it open for the fastest response).
+  rescan_interval_minutes:
+    name: Rescan interval (min)
+    description: Rescan the SD card this often (default 0, only at start and with the Rescan button).
+  memory_log_minutes:
+    name: Log memory use every (min)
+    description: >-
+      Log the add-on's memory use (current, peak and change since start) this often, to help
+      spot leaks (default 0, off).
+  subghz_app_name:
+    name: Sub-GHz app name
+    description: Name the Flipper's loader knows the Sub-GHz app by (default "Sub-GHz").
+  override_mqtt_url:
+    name: MQTT url
+    description: Use this broker instead of Home Assistant's MQTT service, e.g. mqtts://broker:8883.
+  mqtt_tls_ca_file:
+    name: MQTT CA file
+    description: PEM file with the CA of a broker using a private certificate, e.g. /ssl/ca.pem.
+  mqtt_force_anonymous_credentials:
+    name: Anonymous MQTT
+    description: Connect without a username and password.
+  override_mqtt_username:
+    name: MQTT username
+  override_mqtt_password:
+    name: MQTT password
+  mqtt_discovery_prefix:
+    name: Discovery prefix
+    description: Home Assistant's MQTT discovery prefix (default homeassistant).
+  mqtt_base_topic:
+    name: Base topic
+    description: Prefix of f02mqtt's own topics (default f02mqtt).
+  mqtt_clientid:
+    name: MQTT client id
+  logLevel:
+    name: Log level
+    description: RUST_LOG filter, e.g. "f02mqtt=info" or "f02mqtt=debug".

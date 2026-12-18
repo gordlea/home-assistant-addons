@@ -1,0 +1,56 @@
+name: Flipper Zero 2 MQTT (edge)
+version: 1.0.0-alpha.0-edge.20261218.75e3e54
+stage: experimental
+slug: f02mqtt_edge
+url: https://github.com/gordlea/f02mqtt
+description: >-
+  Edge build from the latest commit on main. Send your Flipper Zero's Sub-GHz recordings from Home Assistant (mqtt discovery), with hold-to-transmit for momentary buttons
+services:
+  - mqtt:want
+hassio_role: default
+hassio_api: true
+image: ghcr.io/gordlea/f02mqtt-addon-{arch}
+arch:
+  - amd64
+  - aarch64
+init: false
+host_network: false
+# the Flipper is a USB serial (CDC ACM) device
+uart: true
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:dolphin
+panel_title: Flipper (edge)
+map:
+  - ssl:ro
+startup: application
+boot: auto
+options:
+  exclude:
+    - "assets/**"
+  logLevel: "f02mqtt=info"
+schema:
+  serial_port: "device(subsystem=tty)?"
+  subghz_path: "str?"
+  include:
+    - "str?"
+  exclude:
+    - "str?"
+  tap_duration_ms: "int(50,10000)?"
+  max_hold_seconds: "int(1,600)?"
+  retrigger_ms: "int(200,60000)?"
+  app_idle_close_seconds: "int(0,86400)?"
+  rescan_interval_minutes: "int(0,10080)?"
+  memory_log_minutes: "int(0,1440)?"
+  subghz_app_name: "str?"
+  override_mqtt_url: "str?"
+  mqtt_tls_ca_file: "str?"
+  mqtt_force_anonymous_credentials: "bool?"
+  override_mqtt_username: "str?"
+  override_mqtt_password: "password?"
+  mqtt_discovery_prefix: "str?"
+  mqtt_base_topic: "str?"
+  mqtt_clientid: "str?"
+  logLevel: "str"
+backup_exclude:
+  - "**/*"
