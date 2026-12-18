@@ -18,6 +18,35 @@ See the source code at [f02mqtt](https://github.com/gordlea/f02mqtt/). It can al
 
 > Only transmit to devices you own, on frequencies you are allowed to use where you live.
 
+## TL;DR
+
+**1. One folder per remote.** On the Flipper's SD card, put the `.sub` files of each thing you control in its own folder under `/ext/subghz`. Each folder becomes a Home Assistant device, connected via the Flipper:
+
+```
+/ext/subghz/
+├── Fireplace/              → device "Fireplace"
+│   ├── Flame Up.sub        → button "Flame Up" + switch "Flame Up hold"
+│   └── Flame Down.sub      → button "Flame Down" + switch "Flame Down hold"
+├── Stairs Fan/             → device "Stairs Fan"
+│   ├── Light.sub
+│   ├── Speed 1.sub
+│   └── Stop.sub
+└── Garage door.sub         → button on the Flipper's own device
+```
+
+Folder and file names become device and entity names (`_` and `-` turn into spaces, and spaces are fine). Files outside a folder go on the Flipper's own device, next to its battery and status.
+
+**2. Set the options you need.** Most setups only need these:
+
+| Option | When to set it |
+|---|---|
+| MQTT url, username, password | Your broker is not the Mosquitto add-on. For the EMQX add-on: `mqtt://a0d7b954-emqx:1883` plus its credentials. |
+| Include / Exclude | To expose only some files. Globs match the path including the folder, e.g. `Fireplace/**`. Empty Include exposes everything. |
+| Maximum hold | To change the safety limit on any transmission (30 s). |
+| Serial port | Only if more than one Flipper is plugged in. |
+
+**3. Start the add-on.** After changing files on the SD card, press the Flipper device's **Rescan files** button. A renamed or moved file becomes a new entity, and the old one is removed.
+
 ## Requirements
 
 - Home Assistant with the MQTT integration (and discovery enabled, the default).

@@ -1,7 +1,9 @@
 # Changelog
 
-## 0.1.0-edge.20261218123139
+## 1.0.0-edge.20261218124342
 
-Edge build from commit [2f77caf](https://github.com/gordlea/f02mqtt/commit/2f77caf57a0f51373ff02ebf739395e745727b04) on 2026-12-18.
+Edge build from commit [c9b19bd](https://github.com/gordlea/f02mqtt/commit/c9b19bd030086c5ee5345a3c119d3d9433889198) on 2026-12-18.
 
-Changes since the last stable release could not be determined (tag v0.1.0 not found).
+Unreleased changes since [v1.0.0](https://github.com/gordlea/f02mqtt/releases/tag/v1.0.0):
+
+- none, this build is the v1.0.0 release commit
