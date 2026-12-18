@@ -45,7 +45,7 @@ The defaults work for most setups: the add-on finds the Flipper by itself and us
 | Rescan interval | 0 | Rescan the SD card every N minutes. The **Rescan files** button does it on demand. |
 | Log memory use every | 0 | Log the add-on's memory use every N minutes (off at 0), to help spot leaks. |
 
-MQTT options work as in the other add-ons of this repository: by default the add-on follows Home Assistant's MQTT service, including its TLS setting. `override_mqtt_url` (`mqtt://` or `mqtts://`) and the credential options point it elsewhere. For a broker with a private CA, put the CA certificate in `/ssl` and set `mqtt_tls_ca_file`.
+MQTT options work as in the other add-ons of this repository: by default the add-on follows Home Assistant's MQTT service, including its TLS setting. `override_mqtt_url` (`mqtt://` or `mqtts://`) and the credential options point it elsewhere. Only the Mosquitto add-on provides that service: with another broker, such as the EMQX add-on, set `override_mqtt_url` (for EMQX, `mqtt://a0d7b954-emqx:1883`) and the credentials. For a broker with a private CA, put the CA certificate in `/ssl` and set `mqtt_tls_ca_file`.
 
 ## How holding works
 

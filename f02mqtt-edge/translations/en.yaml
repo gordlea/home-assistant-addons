@@ -45,7 +45,7 @@ configuration:
     description: Name the Flipper's loader knows the Sub-GHz app by (default "Sub-GHz").
   override_mqtt_url:
     name: MQTT url
-    description: Use this broker instead of Home Assistant's MQTT service, e.g. mqtts://broker:8883.
+    description: Use this broker instead of Home Assistant's MQTT service, e.g. mqtts://broker:8883. Required unless the Mosquitto add-on is installed.
   mqtt_tls_ca_file:
     name: MQTT CA file
     description: PEM file with the CA of a broker using a private certificate, e.g. /ssl/ca.pem.
